@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Estadística 2.0 - Análisis Multivariable</title>
+  <link rel="stylesheet" href="../static/style.css">
+</head>
+<body>
+  <header>
+    <h1>Estadística 2.0</h1>
+    <p>Plataforma profesional de análisis multivariable</p>
+  </header>
+  <main>
+    <section class="upload-section">
+      <h2>Cargar archivo de datos</h2>
+      <form id="uploadForm">
+        <input type="file" id="fileInput" accept=".csv, .xlsx" required />
+        <button type="submit">Subir y analizar</button>
+      </form>
+      <div id="uploadStatus"></div>
+    </section>
+    <section id="analysisSection" style="display:none;">
+      <h2>Análisis multivariable</h2>
+      <form id="analysisForm">
+        <label>Variable dependiente:
+          <select id="dependentVar" required></select>
+        </label>
+        <label>Variables independientes:
+          <select id="independentVars" multiple required></select>
+        </label>
+        <label>Tipo de análisis:
+          <select id="analysisType" required>
+            <option value="regresion_multiple">Regresión múltiple</option>
+            <option value="regresion_logistica">Regresión logística</option>
+            <option value="discriminante">Análisis discriminante</option>
+          </select>
+        </label>
+        <button type="submit">Ejecutar análisis</button>
+      </form>
+      <div id="results"></div>
+    </section>
+  </main>
+  <footer>
+    <p>Desarrollado por Estadística 2.0</p>
+  </footer>
+  <script src="../static/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com;">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Estadístico</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/handsontable@14.3.0/dist/handsontable.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/handsontable@14.3.0/dist/handsontable.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="dashboard-container">
+        <header class="dashboard-header">
+            <h1>📊 Dashboard Estadístico Interactivo</h1>
+            <p class="tagline">Visualiza y analiza tus datos de manera sencilla.</p>
+        </header>
+
+        <main>
+            <section class="input-section card" aria-labelledby="input-heading">
+                <h2 id="input-heading">¿Cómo deseas ingresar tus datos?</h2>
+                <div class="selector-opciones">
+                    <button id="btn-manual" type="button" class="selector-btn">🧮 Ingresar datos manualmente</button>
+                    <button id="btn-archivo" type="button" class="selector-btn">📂 Subir un archivo Excel</button>
+                </div>
+                <div id="manual-section" style="display:none; margin-top:2rem;">
+                    <fieldset class="form-group">
+                        <legend><b>Tabla editable de datos</b></legend>
+                        <div id="hot-table" style="width:100%; min-height:200px;"></div>
+                        <button id="enviar-manual" class="btn btn-primary" style="margin-top:1.5rem;">Generar Tabla y Gráficos</button>
+                    </fieldset>
+                </div>
+                <div id="archivo-section" style="display:none; margin-top:2rem;">
+                    <fieldset class="form-group">
+                        <legend><b>Cargar un archivo Excel o CSV</b></legend>
+                        <div id="drop-area" style="border:2px dashed #007bff; border-radius:10px; padding:2rem; text-align:center; background:#f8fafd; cursor:pointer; margin-bottom:1rem;">
+                            <span>Arrastra tu archivo aquí o haz clic para seleccionarlo</span>
+                            <input type="file" id="file-input" accept=".csv, .xlsx, .xls" style="display:none;">
+                        </div>
+                        <button id="enviar-archivo" class="btn btn-secondary">Cargar archivo</button>
+                    </fieldset>
+                </div>
+            </section>
+
+            <section class="table-section card" aria-labelledby="data-table-heading">
+                <h2 id="data-table-heading">Tabla de Datos Originales</h2>
+                <div class="table-wrapper">
+                    <table id="data-table">
+                        <thead>
+                            <tr id="table-headers"></tr>
+                        </thead>
+                        <tbody id="table-body">
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section class="freq-section card" aria-labelledby="freq-table-heading">
+                <h2 id="freq-table-heading">Tabla de Frecuencias</h2>
+                <div class="table-wrapper">
+                    <table id="freq-table">
+                        <thead>
+                            <tr id="freq-headers"></tr>
+                        </thead>
+                        <tbody id="freq-body">
+                        </tbody>
+                    </table>
+                </div>
+                <div class="chart-card">
+                    <canvas id="freq-chart" height="300" aria-label="Gráfico de Frecuencias"></canvas>
+                </div>
+            </section>
+
+            <section class="charts-section card" aria-labelledby="charts-heading">
+                <h2 id="charts-heading">Visualizaciones Clave</h2>
+                <div class="charts-grid">
+                    <div class="chart-card">
+                        <canvas id="chart1" height="300" aria-label="Gráfico 1"></canvas>
+                    </div>
+                    <div class="chart-card">
+                        <canvas id="chart2" height="300" aria-label="Gráfico 2"></canvas>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="/static/main.js"></script>
+</body>
+</html>

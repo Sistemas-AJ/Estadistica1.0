@@ -1,0 +1,18 @@
+node_modules/
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+env/
+.venv/
+# VS Code
+.vscode/
+# Archivos de entorno
+.env
+# Carpetas de salida
+dist/
+build/
+# Otros temporales
+*.log
+*.tmp

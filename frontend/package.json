@@ -1,0 +1,16 @@
+{
+  "name": "estadistica-frontend",
+  "version": "1.0.0",
+  "description": "Frontend para estadística 2.0",
+  "main": "src/App.jsx",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build"
+  },
+  "dependencies": {
+    "@vitejs/plugin-react": "^5.0.2",
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1",
+    "vite": "^7.1.5"
+  }
+}
